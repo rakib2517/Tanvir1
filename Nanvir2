@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Money From Nahid - Unlimited Ads</title>
+    
+    <!-- Monetag Ads Script -->
+    <script src="//libtl.com/sdk.js" data-zone="11230311" data-sdk="show_11230311"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Bangla', system-ui, sans-serif;
+            background: var(--tg-theme-bg-color, #0f0f0f);
+            color: var(--tg-theme-text-color, #ffffff);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            color: white;
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .card {
+            background: var(--tg-theme-secondary-bg-color, #1a1a1a);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .balance {
+            text-align: center;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .balance-amount {
+            font-size: 42px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .earnings-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .button {
+            background: var(--tg-theme-button-color, #2481cc);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+        }
+
+        .button:active {
+            transform: scale(0.98);
+        }
+
+        .button-ads {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            font-size: 18px;
+            padding: 18px;
+        }
+
+        .counter-card {
+            background: #2a2a2a;
+            text-align: center;
+        }
+
+        .ad-counter {
+            font-size: 48px;
+            font-weight: bold;
+            color: #f7931e;
+        }
+
+        .task-list {
+            list-style: none;
+        }
+
+        .task-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .reward {
+            color: #38ef7d;
+            font-weight: bold;
+        }
+
+        .complete-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .referral-link {
+            background: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .copy-btn {
+            background: #2481cc;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .loader {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .loader.active {
+            display: flex;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            display: none;
+            z-index: 1001;
+        }
+
+        .floating-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #f7931e;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 100;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+            .balance-amount {
+                font-size: 32px;
+            }
+        }
+    </style>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">💰</div>
+            <h1>Money From Nahid</h1>
+            <div style="font-size: 12px;">🎬 Unlimited Ads | আয় সীমাহীন</div>
+        </div>
+
+        <div class="card balance">
+            <div>আপনার মোট ব্যালেন্স</div>
+            <div class="balance-amount" id="balance">$0.00</div>
+            <div id="bdtAmount">≈ ৳0.00 BDT</div>
+        </div>
+
+        <div class="earnings-card">
+            <div>আজকের আয়</div>
+            <div class="earnings-value" id="todayEarnings">$0.00</div>
+            <div style="font-size: 12px;">আজকে মোট বিজ্ঞাপন দেখেছেন: <span id="todayAds">0</span> বার</div>
+        </div>
+
+        <div class="card counter-card">
+            <div>🎬 সেশন এ দেখেছেন</div>
+            <div class="ad-counter" id="sessionAds">0</div>
+            <div>বার বিজ্ঞাপন</div>
+        </div>
+
+        <button class="button button-ads" onclick="watchUnlimitedAd()">
+            🎬 এখনই বিজ্ঞাপন দেখুন (+$0.05)
+        </button>
+
+        <div class="card">
+            <h2>📋 অন্যান্য কাজ</h2>
+            <ul class="task-list" id="taskList"></ul>
+        </div>
+
+        <div class="card">
+            <h2>👥 রেফারেল প্রোগ্রাম</h2>
+            <p>প্রতি রেফারেলের আয়ের 20% পান!</p>
+            <div class="referral-link">
+                <code id="referralCode">লোড হচ্ছে...</code>
+                <button class="copy-btn" onclick="copyReferralLink()">📋 কপি</button>
+            </div>
+            <div style="margin-top: 10px;">
+                <p>মোট রেফারেল: <strong id="totalReferrals">0</strong></p>
+                <p>রেফারেল থেকে আয়: <strong id="referralEarnings">$0.00</strong></p>
+            </div>
+        </div>
+
+        <button class="button" onclick="withdrawEarnings()">💸 টাকা উত্তোলন করুন</button>
+    </div>
+
+    <button class="floating-btn" onclick="watchUnlimitedAd()">
+        🎬 +$0.05
+    </button>
+
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        let user = tg.initDataUnsafe?.user;
+        
+        let userData = {
+            userId: user?.id || 'user_' + Math.random().toString(36).substr(2, 9),
+            username: user?.username || 'guest',
+            balance: 0,
+            todayEarnings: 0,
+            todayAdsWatched: 0,
+            sessionAdsWatched: 0,
+            totalAdsAllTime: 0,
+            lastAdTime: null,
+            referralCode: 'NAHID_' + (user?.id || Math.random().toString(36).substr(2, 6)).toUpperCase(),
+            referrals: [],
+            referralEarnings: 0,
+            withdrawHistory: [],
+            completedTasks: []
+        };
+
+        const tasks = [
+            { id: 'task1', name: '📋 দৈনিক জরিপ', reward: 0.25, description: 'জরিপে অংশ নিন' },
+            { id: 'task2', name: '📢 গ্রুপে শেয়ার', reward: 0.15, description: 'গ্রুপে শেয়ার করুন' },
+            { id: 'task3', name: '⭐ 5★ রেটিং', reward: 0.20, description: 'বটকে রেটিং দিন' }
+        ];
+
+        function loadUserData() {
+            const saved = localStorage.getItem(`moneyfromnahid_${userData.userId}`);
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                userData = { ...userData, ...parsed };
+            }
+            
+            // Check daily reset
+            const today = new Date().toDateString();
+            if (userData.lastResetDate !== today) {
+                userData.todayEarnings = 0;
+                userData.todayAdsWatched = 0;
+                userData.lastResetDate = today;
+            }
+            
+            updateUI();
+        }
+
+        function saveUserData() {
+            localStorage.setItem(`moneyfromnahid_${userData.userId}`, JSON.stringify(userData));
+        }
+
+        function updateUI() {
+            document.getElementById('balance').textContent = `$${userData.balance.toFixed(2)}`;
+            document.getElementById('todayEarnings').textContent = `$${userData.todayEarnings.toFixed(2)}`;
+            document.getElementById('todayAds').textContent = userData.todayAdsWatched;
+            document.getElementById('sessionAds').textContent = userData.sessionAdsWatched;
+            document.getElementById('referralCode').textContent = userData.referralCode;
+            document.getElementById('totalReferrals').textContent = userData.referrals.length;
+            document.getElementById('referralEarnings').textContent = `$${userData.referralEarnings.toFixed(2)}`;
+            
+            const bdt = userData.balance * 120;
+            document.getElementById('bdtAmount').textContent = `≈ ৳${bdt.toFixed(2)} BDT`;
+            
+            renderTasks();
+        }
+
+        function renderTasks() {
+            const taskList = document.getElementById('taskList');
+            taskList.innerHTML = '';
+            
+            tasks.forEach(task => {
+                const isCompleted = userData.completedTasks.includes(task.id);
+                const today = new Date().toDateString();
+                const lastCompletion = userData[`last_${task.id}`];
+                const canComplete = !isCompleted || lastCompletion !== today;
+                
+                const taskItem = document.createElement('li');
+                taskItem.className = 'task-item';
+                taskItem.innerHTML = `
+                    <div>
+                        <strong>${task.name}</strong><br>
+                        <small>${task.description}</small>
+                    </div>
+                    <div>
+                        <span class="reward">+$${task.reward.toFixed(2)}</span>
+                        <button class="complete-btn" 
+                            onclick="completeTask('${task.id}', ${task.reward})"
+                            ${!canComplete ? 'disabled' : ''}>
+                            ${isCompleted && lastCompletion === today ? '✅ সম্পন্ন' : 'করুন'}
+                        </button>
+                    </div>
+                `;
+                taskList.appendChild(taskItem);
+            });
+        }
+
+        // UNLIMITED ADS FUNCTION - কোন লিমিট নেই!
+        function watchUnlimitedAd() {
+            showLoader();
+            
+            // 3 সেকেন্ড বিজ্ঞাপন দেখার সিমুলেশন
+            setTimeout(() => {
+                // প্রতি বিজ্ঞাপনে $0.05 আয়
+                const earning = 0.05;
+                
+                userData.balance += earning;
+                userData.todayEarnings += earning;
+                userData.todayAdsWatched += 1;
+                userData.sessionAdsWatched += 1;
+                userData.totalAdsAllTime += 1;
+                userData.lastAdTime = new Date().toISOString();
+                
+                saveUserData();
+                updateUI();
+                hideLoader();
+                
+                showNotification(`🎬 +$${earning.toFixed(2)} আয় হয়েছে! (মোট: ${userData.sessionAdsWatched} বার)`, 'success');
+                
+                // Monetag আসল বিজ্ঞাপন দেখান
+                if (typeof show_11230311 !== 'undefined') {
+                    show_11230311();
+                }
+                
+                // ভাইব্রেট (অপশনাল)
+                if (tg.HapticFeedback) {
+                    tg.HapticFeedback.impactOccurred('light');
+                }
+                
+            }, 3000); // 3 সেকেন্ড
+        }
+
+        function completeTask(taskId, reward) {
+            tg.showPopup({
+                title: 'কাজ সম্পন্ন করুন',
+                message: `$${reward.toFixed(2)} আয় করতে চান?`,
+                buttons: [
+                    { id: 'cancel', type: 'cancel', text: 'বাতিল' },
+                    { id: 'ok', type: 'default', text: 'হ্যাঁ' }
+                ]
+            }, (buttonId) => {
+                if (buttonId === 'ok') {
+                    userData.balance += reward;
+                    userData.todayEarnings += reward;
+                    
+                    if (!userData.completedTasks.includes(taskId)) {
+                        userData.completedTasks.push(taskId);
+                    }
+                    userData[`last_${taskId}`] = new Date().toDateString();
+                    
+                    saveUserData();
+                    updateUI();
+                    showNotification(`🎉 +$${reward.toFixed(2)} আয় হয়েছে!`, 'success');
+                }
+            });
+        }
+
+        function withdrawEarnings() {
+            if (userData.balance < 0.50) {
+                showNotification('ন্যূনতম উত্তোলন $0.50', 'error');
+                return;
+            }
+            
+            tg.showPopup({
+                title: 'টাকা উত্তোলন',
+                message: `$${userData.balance.toFixed(2)} উত্তোলন করুন?`,
+                buttons: [
+                    { id: 'cancel', type: 'cancel', text: 'বাতিল' },
+                    { id: 'ok', type: 'default', text: 'উত্তোলন' }
+                ]
+            }, (buttonId) => {
+                if (buttonId === 'ok') {
+                    const withdrawAmount = userData.balance;
+                    userData.withdrawHistory.unshift({
+                        amount: withdrawAmount,
+                        date: new Date().toISOString(),
+                        status: 'pending'
+                    });
+                    userData.balance = 0;
+                    saveUserData();
+                    updateUI();
+                    showNotification(`$${withdrawAmount.toFixed(2)} উত্তোলনের অনুরোধ জমা হয়েছে!`, 'success');
+                }
+            });
+        }
+
+        function copyReferralLink() {
+            const link = `https://t.me/moneyfromnahid_bot?start=${userData.referralCode}`;
+            navigator.clipboard.writeText(link);
+            showNotification('রেফারেল লিংক কপি হয়েছে!', 'success');
+        }
+
+        function showNotification(msg, type) {
+            const notif = document.getElementById('notification');
+            notif.textContent = msg;
+            notif.style.backgroundColor = type === 'success' ? '#28a745' : '#dc3545';
+            notif.style.display = 'block';
+            setTimeout(() => {
+                notif.style.display = 'none';
+            }, 2500);
+        }
+
+        function showLoader() {
+            document.getElementById('loader').classList.add('active');
+        }
+
+        function hideLoader() {
+            document.getElementById('loader').classList.remove('active');
+        }
+
+        function initTelegramApp() {
+            tg.ready();
+            tg.expand();
+            tg.setHeaderColor('bg_color');
+            tg.setBackgroundColor('bg_color');
+            
+            tg.MainButton.setText('🎬 বিজ্ঞাপন দেখুন');
+            tg.MainButton.show();
+            tg.MainButton.onClick(() => {
+                watchUnlimitedAd();
+            });
+            
+            loadUserData();
+            
+            // স্বাগতম মেসেজ
+            if (!localStorage.getItem(`welcome_${userData.userId}`)) {
+                tg.showAlert('🎉 স্বাগতম!\n\n✅ সীমাহীন বিজ্ঞাপন দেখুন\n✅ প্রতি বিজ্ঞাপনে $0.05\n✅ কোন লিমিট নেই!\n✅ ন্যূনতম উত্তোলন $0.50');
+                localStorage.setItem(`welcome_${userData.userId}`, 'true');
+            }
+        }
+
+        initTelegramApp();
+    </script>
+</body>
+</html>
